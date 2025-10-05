@@ -1,0 +1,66 @@
+<div class="cart-header">
+  <header>
+    <h2>Your Cart</h2>
+  </header>
+</div>
+
+<div *ngIf="cart != null" class="cart-container">
+  <!-- If the cart has items, show them; else show "Your cart is empty!" -->
+  <ng-container *ngIf="cart.items.length > 0; else emptyCart">
+    <!-- Render each product in the cart -->
+    <div class="product-card" *ngFor="let item of products_of_cart">
+      <div class="product-info">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <p><strong>Price:</strong> ${{ item.price }}</p>
+
+        <!-- Quantity Controls -->
+        <div class="quantity-controls">
+          <button class="quantity-btn" (click)="decrementQuantity(item)">-</button>
+          <span class="quantity-display">{{ getCartItemQuantity(item) }}</span>
+          <button class="quantity-btn" (click)="incrementQuantity(item)">+</button>
+        </div>
+      </div>
+
+      <button (click)="removeFromCart(item)" class="remove-btn">Remove</button>
+    </div>
+
+    <!-- Cart summary / checkout area -->
+    <div class="cart-summary">
+    
+      <button 
+        class="checkout-btn" 
+        (click)="checkout()"
+        [ngClass]="{'success': showCheckoutSuccess}"
+      >
+        <!-- Button Label -->
+        <span class="checkout-label">Checkout</span>
+    
+        <!-- Checkmark container -->
+        <div class="checkmark-container">
+          <svg class="checkmark-svg" viewBox="0 0 52 52">
+            <path
+              class="checkmark-path"
+              fill="none"
+              stroke="#fff"
+              stroke-width="5"
+              d="M14 27l10 10 14-14"
+            />
+          </svg>
+        </div>
+      </button>
+    
+      <p class="checkout-font">
+        <strong>TotalPrice:</strong> ${{ cart.totalPrice }}
+      </p>
+    </div>
+    <div>
+      <p class="checkout-font"><strong>TotalPrice:</strong> ${{ cart.totalPrice }}</p>
+    </div>
+  </ng-container>
+
+  <!-- If no items in the cart -->
+  <ng-template #emptyCart>
+    <p>Your cart is empty!</p>
+  </ng-template>
+</div>
